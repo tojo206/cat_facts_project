@@ -1,0 +1,8 @@
+test_id,limit,expected_status,description,test_type
+BD001,10,200,Get first 10 breeds,positive
+BD002,1,200,Get single breed,positive
+BD003,5,200,Get 5 breeds,positive
+BD004,0,200,Get zero breeds (edge case),positive
+BD005,-1,400,Invalid negative limit,negative
+BD006,999,200,Get maximum allowed breeds,positive
+BD007,10000,200,Get large number of breeds,positive

@@ -1,0 +1,16 @@
+test_id,limit,breed_id,expected_status,description,test_type
+ID001,1,,200,Get single image (default),positive
+ID002,5,,200,Get 5 images with API key,positive
+ID003,10,,200,Get 10 images (max without API key),positive
+ID004,25,,200,Get 25 images (requires API key),positive
+ID005,50,,200,Get 50 images (requires API key),positive
+ID006,100,,200,Get 100 images (maximum allowed),positive
+ID007,1,beng,200,Get Bengal cat image by breed,positive
+ID008,1,abys,200,Get Abyssinian cat image by breed,positive
+ID009,1,siam,200,Get Siamese cat image by breed,positive
+ID010,1,pers,200,Get Persian cat image by breed,positive
+ID011,5,beng,abys,200,Get multiple breed images (Bengal and Abyssinian),positive
+ID012,1,invalidbreed,200,Invalid breed ID (should return empty array),positive
+ID013,0,,200,Zero limit edge case (API may handle),positive
+ID014,101,,200,Invalid limit over 100 (API may handle),positive
+ID015,2,,200,Has_breeds filter with breeds,positive

@@ -1,0 +1,57 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "type": "array",
+  "items": {
+    "type": "object",
+    "properties": {
+      "id": {"type": "string"},
+      "url": {"type": "string", "format": "uri"},
+      "width": {"type": "integer", "minimum": 1},
+      "height": {"type": "integer", "minimum": 1},
+      "breeds": {
+        "type": "array",
+        "items": {
+          "type": "object",
+          "properties": {
+            "weight": {
+              "type": "object",
+              "properties": {
+                "imperial": {"type": "string"},
+                "metric": {"type": "string"}
+              }
+            },
+            "id": {"type": "string"},
+            "name": {"type": "string"},
+            "temperament": {"type": "string"},
+            "origin": {"type": "string"},
+            "country_codes": {"type": "string"},
+            "country_code": {"type": "string"},
+            "life_span": {"type": "string"},
+            "wikipedia_url": {"type": "string", "format": "uri"}
+          }
+        }
+      },
+      "favourite": {
+        "type": "object",
+        "properties": {
+          "id": {"type": "string"},
+          "user_id": {"type": "string"},
+          "image_id": {"type": "string"},
+          "sub_id": {"type": "string"},
+          "created_at": {"type": "string"},
+          "image": {
+            "type": "object",
+            "properties": {
+              "id": {"type": "string"},
+              "url": {"type": "string"},
+              "width": {"type": "integer"},
+              "height": {"type": "integer"}
+            }
+          }
+        }
+      }
+    },
+    "required": ["id", "url", "width", "height"],
+    "additionalProperties": true
+  }
+}

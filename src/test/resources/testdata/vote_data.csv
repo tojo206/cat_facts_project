@@ -1,0 +1,8 @@
+test_id,image_id,value,expected_status,description,test_type
+VT001,beng,1,401,Valid vote data (expect auth error),negative
+VT002,siam,0,401,Vote value 0 (expect auth error),negative
+VT003,pers,1,401,Valid Persian vote (expect auth error),negative
+VT001,,1,401,Empty image ID (expect auth error),negative
+VT002,beng,2,401,Invalid vote value 2 (expect auth error),negative
+VT003,beng,-1,401,Negative vote value (expect auth error),negative
+VT004,invalidid,1,401,Invalid image ID (expect auth error),negative

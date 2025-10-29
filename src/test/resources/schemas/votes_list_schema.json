@@ -1,0 +1,27 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "type": "array",
+  "items": {
+    "type": "object",
+    "properties": {
+      "id": {"type": "integer"},
+      "message": {"type": "string"},
+      "image_id": {"type": "string"},
+      "sub_id": {"type": "string"},
+      "value": {"type": "integer", "minimum": 0, "maximum": 1},
+      "country_code": {"type": "string"},
+      "created_at": {"type": "string", "format": "date-time"},
+      "image": {
+        "type": "object",
+        "properties": {
+          "id": {"type": "string"},
+          "url": {"type": "string", "format": "uri"},
+          "width": {"type": "integer"},
+          "height": {"type": "integer"}
+        }
+      }
+    },
+    "required": ["id", "message", "image_id", "value"],
+    "additionalProperties": true
+  }
+}

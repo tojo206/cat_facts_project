@@ -1,0 +1,90 @@
+trigger:
+  - main
+
+pool:
+  vmImage: 'windows-latest'
+
+steps:
+  # Step 1: Print environment variables using PowerShell
+  - task: PowerShell@2
+    inputs:
+      targetType: 'inline'
+      script: |
+        Write-Host "API Key is set to: ${env:API_KEY}"
+        Write-Host "Base URL is set to: ${env:BASE_URL}"
+        Write-Host "Java Version: $(java -version 2>&1)"
+        Write-Host "Maven Version: $(mvn -version 2>&1 | Select-Object -First 1)"
+    displayName: 'Print Environment Variables'
+
+  # Step 2: Clean up build files
+  - script: |
+      echo "Cleaning up build files..."
+      if (Test-Path "$(System.DefaultWorkingDirectory)/target") {
+        Remove-Item -Recurse -Force "$(System.DefaultWorkingDirectory)/target"
+      }
+      echo "Cleanup completed"
+    displayName: 'Clean up build directory'
+
+  # Step 3: Run Maven goals, including tests
+  - task: Maven@4
+    inputs:
+      mavenPomFile: 'pom.xml'
+      mavenOptions: '-Xmx3072m'
+      javaHomeOption: 'JDKVersion'
+      jdkVersionOption: '17'
+      jdkArchitectureOption: 'x64'
+      mavenVersionOption: '3.9.9'
+      goals: 'clean test'
+      publishJUnitResults: false
+    continueOnError: true  # Allows pipeline to proceed even if Maven fails
+    env:
+      API_KEY: $(API_KEY)
+      BASE_URL: $(BASE_URL)
+
+  # Step 4: Publish JUnit/TestNG results as test results
+  - task: PublishTestResults@2
+    condition: succeededOrFailed()
+    inputs:
+      testResultsFiles: '**/surefire-reports/TEST-*.xml'
+      testRunTitle: 'CatAPI Test Results'
+      mergeTestResults: true
+      failTaskOnFailedTests: false
+
+  # Step 5: Publish Allure Report
+  - task: PublishAllureReport@1
+    displayName: "Publish Allure Report"
+    inputs:
+      allureVersion: '2.30.0'
+      testResultsDir: '$(System.DefaultWorkingDirectory)/target/allure-results'
+      reportDir: '$(System.DefaultWorkingDirectory)/target/allure-report'
+
+  # Step 6: Archive and publish Allure Report as artifact
+  - task: PublishBuildArtifacts@1
+    condition: succeededOrFailed()
+    inputs:
+      pathToPublish: '$(System.DefaultWorkingDirectory)/target/allure-report'
+      artifactName: 'allure-report'
+      publishLocation: 'Container'
+
+  # Step 7: Post-build summary
+  - task: PowerShell@2
+    condition: succeededOrFailed()
+    displayName: 'Test Execution Summary'
+    inputs:
+      targetType: 'inline'
+      script: |
+        Write-Host "##[section]Test Execution Summary"
+        Write-Host "Pipeline execution completed"
+        Write-Host "Test results have been published"
+        Write-Host "Allure report is available in build artifacts"
+        Write-Host "Check the 'allure-report' artifact for detailed test execution"
+        Write-Host ""
+        Write-Host "Build Information:"
+        Write-Host "- Build Number: $(Build.BuildNumber)"
+        Write-Host "- Source Branch: $(Build.SourceBranch)"
+        Write-Host "- Triggered By: $(Build.RequestedFor)"
+        Write-Host ""
+        Write-Host "Next Steps:"
+        Write-Host "1. Download the 'allure-report' artifact"
+        Write-Host "2. Open 'index.html' in the report folder"
+        Write-Host "3. Review test execution details and screenshots"
